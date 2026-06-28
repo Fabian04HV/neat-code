@@ -3,6 +3,11 @@ import CodeBox from './components/CodeBox'
 import { toPng } from 'html-to-image'
 
 const EXPORT_PIXEL_RATIO = 2
+function buildExportFileName(name) {
+  const sanitized = name.trim().replace(/[<>:"/\\|?*\u0000-\u001F]/g, '').replace(/\.+$/, '')
+  if (!sanitized) return null
+  return sanitized.toLowerCase().endsWith('.png') ? sanitized : `${sanitized}.png`
+}
 
 const DEFAULT_STYLES = {
   dots: true,
@@ -55,6 +60,7 @@ function App() {
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [options, setOptions] = useState({})
   const [exportSize, setExportSize] = useState({ width: 0, height: 0 })
+  const [exportFileName, setExportFileName] = useState('')
   const codeBoxRef = useRef(null)
 
   const headerInputHandler = (e) => { setHeaderInput(e.target.value) }
@@ -164,6 +170,9 @@ function App() {
 
     await document.fonts.ready
 
+    const fileName = buildExportFileName(exportFileName)
+    if (!fileName) return
+
     toPng(node, {
       pixelRatio: EXPORT_PIXEL_RATIO,
       cacheBust: true,
@@ -171,15 +180,16 @@ function App() {
       .then(dataUrl => {
         const link = document.createElement('a')
         link.href = dataUrl
-        link.download = 'code-box.png'
+        link.download = fileName
         link.click()
       })
       .catch(err => console.error('oops, something went wrong!', err))
   }
 
-  const exportButtonLabel = exportSize.width && exportSize.height
-    ? `Export ${exportSize.width} x ${exportSize.height}px`
-    : 'Export — x — px'
+  const exportSizeLabel = exportSize.width && exportSize.height
+    ? `${exportSize.width} × ${exportSize.height}px`
+    : '— × — px'
+  const canExport = Boolean(buildExportFileName(exportFileName))
 
   const boxWidthSliderMax = Math.max(2500, displayBoxWidth)
   const boxHeightSliderMax = Math.max(2500, displayBoxHeight)
@@ -219,12 +229,7 @@ function App() {
 
           <div className="controls">
             <div className="controls-header">
-              <h2 className="controls-main-title">
-                <svg className="controls-title-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                  <path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                </svg>
-                Customize Your Code Box
-              </h2>
+              <h2 className="controls-main-title">Settings</h2>
               <button type="button" className="controls-reset-button" onClick={handleResetStyles} aria-label="Reset styles">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                   <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
@@ -350,8 +355,35 @@ function App() {
         <div className="panel panel-right">
           <div className="preview">
             <div className="preview-header">
-              <h2>Preview</h2>
-              <button onClick={handleDownload} className="cta" id="download-button">{exportButtonLabel}</button>
+              <h2 className="preview-header-title">Preview</h2>
+              <span className="preview-export-size">{exportSizeLabel}</span>
+              <div className="preview-header-actions">
+                <input
+                  className="preview-export-filename"
+                  type="text"
+                  value={exportFileName}
+                  onChange={(e) => setExportFileName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      handleDownload()
+                    }
+                  }}
+                  placeholder="File name"
+                  id="export-filename-input"
+                  aria-label="Export file name"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  className="cta export-button"
+                  id="download-button"
+                  disabled={!canExport}
+                >
+                  Export PNG
+                </button>
+              </div>
             </div>
             <CodeBox ref={codeBoxRef} options={options} />
           </div>
