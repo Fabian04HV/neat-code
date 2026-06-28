@@ -7,7 +7,7 @@ const EXPORT_PIXEL_RATIO = 2
 const DEFAULT_STYLES = {
   dots: true,
   borderEnabled: true,
-  lineNumbers: false,
+  lineNumbers: true,
   backgroundColor: '#1f1f1f',
   backgroundColorAlpha: '100',
   borderWidth: '1',
@@ -37,7 +37,7 @@ function App() {
 
   const [headerInput, setHeaderInput] = useState('')
   const [codeInput, setCodeInput] = useState('')
-  const [languageInput, setLanguageInput] = useState('html')
+  const [languageInput, setLanguageInput] = useState('css')
   const [dotsInput, setDotsInput] = useState(DEFAULT_STYLES.dots)
   const [borderEnabledInput, setBorderEnabledInput] = useState(DEFAULT_STYLES.borderEnabled)
   const [lineNumbersInput, setLineNumbersInput] = useState(DEFAULT_STYLES.lineNumbers)
@@ -309,7 +309,7 @@ function App() {
                   </div>
                   <div className="control-column">
                     <label className="control-label" htmlFor="background-color-alpha-input">
-                      Box Alpha
+                      Box Opacity
                       <span className="control-label-value">{backgroundColorAlphaInput}%</span>
                     </label>
                     <input className="control-range" value={backgroundColorAlphaInput} onChange={backgroundColorAlphaInputHandler} type="range" min="0" max="100" id="background-color-alpha-input" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(backgroundColorAlphaInput)} />
@@ -335,7 +335,7 @@ function App() {
                   </div>
                   <div className="control-column">
                     <label className="control-label" htmlFor="border-color-alpha-input">
-                      Border Alpha
+                      Border Opacity
                       <span className="control-label-value">{borderColorAlphaInput}%</span>
                     </label>
                     <input className="control-range" value={borderColorAlphaInput} onChange={borderColorAlphaInputHandler} type="range" min="0" max="100" id="border-color-alpha-input" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(borderColorAlphaInput)} />

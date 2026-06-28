@@ -549,6 +549,7 @@ h1, h2 {
   box-sizing: border-box;
   padding: calc(var(--box-padding) * 0.7);
   padding-top: calc(var(--box-padding) * 0.6);
+  padding-bottom: 0;
   color: var(--code-header-color);
   font-size: .9em;
   font-family: Consolas;
@@ -573,8 +574,8 @@ h1, h2 {
 }
 
 .dots span {
-  width: 0.55em;
-  height: 0.55em;
+  width: 0.6em;
+  height: 0.6em;
   border-radius: 50%;
 }
 
@@ -596,7 +597,10 @@ h1, h2 {
   gap: calc(var(--box-padding) * 0.8);
   min-width: 0;
   padding: var(--box-padding);
-  padding-top: 0;
+}
+
+.CodeBox.has-header .code-body {
+  padding-top: calc(var(--box-padding) * 0.7);
 }
 
 .code-body .line-numbers + .code-content {
@@ -660,7 +664,7 @@ pre,
 }
 
 .CodeBox.is-empty:not(.custom-width) {
-  width: 100%;
+  width: 30rem;
 }
 
 button {
