@@ -1,16 +1,30 @@
-# React + Vite
+# Neat Code
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React app for creating beautiful, customizable code snippets that are ready to use in videos, tutorials, thumbnails, presentations, and social posts.
 
-Currently, two official plugins are available:
+Neat Code lets you style your code previews visually, adjust the layout, and export high-quality images without manually designing code blocks from scratch.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* Syntax highlighting
+* Fully customizable code boxes
+* Edit the header and code content
+* Export as PNG with transparent background
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Use Case
 
-## Expanding the ESLint configuration
+Neat Code is mainly built for coding content creators who need good-looking code snippets for:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* YouTube videos
+* Course lessons
+* Thumbnails
+* Slides
+* Social media posts
+* Documentation visuals
+
+## Tech Stack
+
+* React
+* JavaScript
+* CSS
+* Vite
